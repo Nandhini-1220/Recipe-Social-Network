@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipe Social Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#home" aria-label="Recipe Social Network">
+        <span class="brand__mark" aria-hidden="true">🍲</span>
+        <span class="brand__text">Recipe Social</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__link" href="#home">Home</a>
+        <a class="nav__link" href="#saved">Saved</a>
+        <a class="nav__link" href="#add">Add Recipe</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <span aria-hidden="true">🌓</span>
+        </button>
+        <button id="clearAllBtn" class="btn btn--ghost" type="button">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- HOME -->
+    <section id="home" class="hero" aria-label="Home">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">Cook, share, and save your favorite recipes.</h1>
+          <p class="hero__subtitle">Browse warm, delicious ideas—then like, save, and add your own creations.</p>
+
+          <div class="search">
+            <label class="sr-only" for="searchInput">Search recipes</label>
+            <input id="searchInput" class="search__input" type="search" placeholder="Search by name or ingredient…" autocomplete="off" />
+            <button id="searchBtn" class="btn btn--primary" type="button">Search</button>
+          </div>
+
+          <div class="chips" aria-label="Categories">
+            <button class="chip chip--active" type="button" data-category="All">All</button>
+            <button class="chip" type="button" data-category="Breakfast">Breakfast</button>
+            <button class="chip" type="button" data-category="Lunch">Lunch</button>
+            <button class="chip" type="button" data-category="Dinner">Dinner</button>
+            <button class="chip" type="button" data-category="Desserts">Desserts</button>
+            <button class="chip" type="button" data-category="Drinks">Drinks</button>
+          </div>
+        </div>
+
+        <div class="hero__media" aria-hidden="true">
+          <div class="heroCard">
+            <div class="heroCard__ring"></div>
+            <img
+              class="heroCard__img"
+              src="https://images.unsplash.com/photo-1498576388082-9a0a62a8f8c0?auto=format&fit=crop&w=1200&q=80"
+              alt="Fresh food"
+              loading="lazy"
+            />
+            <div class="heroCard__stats">
+              <div class="stat">
+                <div class="stat__value" id="statCount">0</div>
+                <div class="stat__label">Recipes</div>
+              </div>
+              <div class="stat">
+                <div class="stat__value" id="statSaved">0</div>
+                <div class="stat__label">Saved</div>
+              </div>
+              <div class="stat">
+                <div class="stat__value" id="statLikes">0</div>
+                <div class="stat__label">Likes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured / results -->
+    <section class="section" aria-label="Recipe list">
+      <div class="section__head">
+        <h2 class="section__title">Featured Recipes</h2>
+        <div class="section__meta" id="resultsMeta"></div>
+      </div>
+
+      <div id="recipeGrid" class="grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty__icon" aria-hidden="true">🧺</div>
+        <h3 class="empty__title">No recipes found</h3>
+        <p class="empty__text">Try a different search or category.</p>
+      </div>
+    </section>
+
+    <!-- SAVED -->
+    <section id="saved" class="section" aria-label="Saved recipes">
+      <div class="section__head">
+        <h2 class="section__title">Saved Recipes</h2>
+        <div class="section__meta">Your personal collection (stored in Local Storage).</div>
+      </div>
+      <div id="savedGrid" class="grid grid--saved" aria-live="polite"></div>
+      <div id="emptySaved" class="empty" hidden>
+        <div class="empty__icon" aria-hidden="true">🔖</div>
+        <h3 class="empty__title">Nothing saved yet</h3>
+        <p class="empty__text">Save a recipe to see it here.</p>
+      </div>
+    </section>
+
+    <!-- ADD -->
+    <section id="add" class="section section--form" aria-label="Add recipe">
+      <div class="section__head">
+        <h2 class="section__title">Add a Recipe</h2>
+        <div class="section__meta">Create a new post—instantly appears in the list.</div>
+      </div>
+
+      <form id="addForm" class="form" autocomplete="off">
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Recipe name</span>
+            <input name="name" required class="field__input" type="text" placeholder="e.g., Spicy Lemon Pasta" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Category</span>
+            <select name="category" required class="field__input">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Cooking time (minutes)</span>
+            <input name="time" required class="field__input" type="number" min="1" placeholder="e.g., 25" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Short description</span>
+            <input name="description" required class="field__input" type="text" placeholder="A quick, tasty summary…" />
+          </label>
+        </div>
+
+        <div class="form__row form__row--wide">
+          <label class="field">
+            <span class="field__label">Image URL (optional)</span>
+            <input name="image" class="field__input" type="url" placeholder="https://…" />
+          </label>
+        </div>
+
+        <div class="form__row form__row--wide">
+          <label class="field">
+            <span class="field__label">Ingredients</span>
+            <textarea name="ingredients" required class="field__textarea" rows="4" placeholder="One ingredient per line…\n- tomatoes\n- olive oil\n- basil"></textarea>
+            <span class="field__hint">Tip: use one ingredient per line.</span>
+          </label>
+        </div>
+
+        <div class="form__row form__row--wide">
+          <label class="field">
+            <span class="field__label">Cooking steps</span>
+            <textarea name="steps" required class="field__textarea" rows="6" placeholder="One step per line…\n1) Prep\n2) Cook\n3) Serve"></textarea>
+            <span class="field__hint">Tip: use one step per line.</span>
+          </label>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit">Add Recipe</button>
+          <button class="btn btn--ghost" type="button" id="fillExampleBtn">Fill Example</button>
+        </div>
+
+        <p class="form__note">By adding a recipe, it will be stored in your browser using Local Storage.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div id="modalOverlay" class="modalOverlay" hidden aria-hidden="true">
+
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" type="button" aria-label="Close">✕</button>
+
+      <div class="modal__grid">
+        <div class="modal__media">
+          <img id="modalImage" class="modal__img" alt="Recipe" />
+        </div>
+        <div class="modal__body">
+          <h2 id="modalTitle" class="modal__title"></h2>
+          <div class="modal__meta">
+            <span id="modalTime" class="pill">⏱️</span>
+            <span id="modalCategory" class="pill">🏷️</span>
+          </div>
+
+          <p id="modalDesc" class="modal__desc"></p>
+
+          <div class="modal__actions">
+            <button id="modalLikeBtn" class="btn btn--like" type="button">❤️ Like <span id="modalLikeCount"></span></button>
+            <button id="modalSaveBtn" class="btn btn--save" type="button">🔖 Save</button>
+          </div>
+
+          <div class="modal__columns">
+            <div class="listBlock">
+              <h3 class="listBlock__title">Ingredients</h3>
+              <ul id="modalIngredients" class="listBlock__list"></ul>
+            </div>
+            <div class="listBlock">
+              <h3 class="listBlock__title">Steps</h3>
+              <ol id="modalSteps" class="listBlock__list listBlock__list--ol"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="footer__logo" aria-hidden="true">🍽️</div>
+        <div>
+          <div class="footer__title">Recipe Social Network</div>
+          <div class="footer__text">Frontend-only demo • HTML/CSS/Vanilla JS • Local Storage</div>
+        </div>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
